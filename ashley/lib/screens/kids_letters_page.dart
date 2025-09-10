@@ -126,20 +126,26 @@ class _KidsLettersPageState extends State<KidsLettersPage>
   void _showConfettiPopup() {
     showDialog(
       context: context,
-      barrierDismissible: false,
+      barrierDismissible: true,
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
-          child: AnimatedBuilder(
-            animation: _confettiController,
-            builder: (context, child) {
-              return Center(
-                child: Text(
-                  '🎉',
-                  style: TextStyle(fontSize: 120 * _confettiController.value),
-                ),
-              );
+          child: GestureDetector(
+            onTap: () {
+              Navigator.of(context).pop();
+              _confettiController.reset();
             },
+            child: AnimatedBuilder(
+              animation: _confettiController,
+              builder: (context, child) {
+                return Center(
+                  child: Text(
+                    '🎉',
+                    style: TextStyle(fontSize: 120 * _confettiController.value),
+                  ),
+                );
+              },
+            ),
           ),
         );
       },
