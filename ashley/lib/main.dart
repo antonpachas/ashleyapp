@@ -39,10 +39,10 @@ class WelcomeScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(20.0),
             child: Column(
               children: [
-                const SizedBox(height: 60),
+                const SizedBox(height: 25),
                 // Logo y título principal
                 Container(
                   padding: const EdgeInsets.all(20),
@@ -102,45 +102,60 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 80),
+                const SizedBox(height: 40),
 
-                // Botones de selección
-                Column(
-                  children: [
-                    // Botón Soy niñ@
-                    _buildSelectionButton(
-                      context: context,
-                      title: 'Soy niñ@',
-                      subtitle: 'Contenido adaptado para niños',
-                      icon: Icons.child_care,
-                      color: const Color(0xFF4CAF50),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const KidsOptionsPage(),
-                          ),
-                        );
-                      },
-                    ),
+                // Botones de selección en grid
+                Expanded(
+                  child: GridView.count(
+                    crossAxisCount: 1,
+                    mainAxisSpacing: 20,
+                    childAspectRatio: 3.5,
+                    children: [
+                      // Botón Soy niñ@
+                      _buildSelectionButton(
+                        context: context,
+                        title: 'Soy niñ@',
+                        subtitle: 'Contenido adaptado para niños',
+                        icon: Icons.child_care,
+                        color: const Color(0xFF4CAF50),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const KidsOptionsPage(),
+                            ),
+                          );
+                        },
+                      ),
 
-                    const SizedBox(height: 20),
+                      // Botón Soy adolescente
+                      _buildSelectionButton(
+                        context: context,
+                        title: 'Soy adolescente',
+                        subtitle: 'Contenido para jóvenes',
+                        icon: Icons.school,
+                        color: const Color(0xFF9C27B0),
+                        onTap: () {
+                          _showComingSoon(context, 'Modo Adolescente');
+                        },
+                      ),
 
-                    // Botón Soy adult@
-                    _buildSelectionButton(
-                      context: context,
-                      title: 'Soy adult@',
-                      subtitle: 'Contenido para adultos',
-                      icon: Icons.person,
-                      color: const Color(0xFF2196F3),
-                      onTap: () {
-                        _showComingSoon(context, 'Modo Adult@');
-                      },
-                    ),
-                  ],
+                      // Botón Soy adult@
+                      _buildSelectionButton(
+                        context: context,
+                        title: 'Soy adult@',
+                        subtitle: 'Contenido para adultos',
+                        icon: Icons.person,
+                        color: const Color(0xFF2196F3),
+                        onTap: () {
+                          _showComingSoon(context, 'Modo Adult@');
+                        },
+                      ),
+                    ],
+                  ),
                 ),
 
-                const Spacer(),
+                const SizedBox(height: 20),
 
                 // Texto de bienvenida
                 Container(
@@ -184,8 +199,7 @@ class WelcomeScreen extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
@@ -210,17 +224,18 @@ class WelcomeScreen extends StatelessWidget {
                 color: color.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(icon, size: 32, color: color),
+              child: Icon(icon, size: 28, color: color),
             ),
             const SizedBox(width: 20),
             Expanded(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: color,
                     ),
@@ -229,7 +244,7 @@ class WelcomeScreen extends StatelessWidget {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 13,
                       color: Colors.grey[600],
                       fontWeight: FontWeight.w400,
                     ),
@@ -237,7 +252,7 @@ class WelcomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios, color: color, size: 20),
+            Icon(Icons.arrow_forward_ios, color: color, size: 18),
           ],
         ),
       ),

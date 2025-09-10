@@ -51,7 +51,7 @@ class _KidsShapesPageState extends State<KidsShapesPage>
       vsync: this,
     );
     _confettiController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 200),
       vsync: this,
     );
     _bounceAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
@@ -99,9 +99,7 @@ class _KidsShapesPageState extends State<KidsShapesPage>
         _bounceController.forward().then((_) {
           _bounceController.reverse();
         });
-        _confettiController.forward().then((_) {
-          _confettiController.reset();
-        });
+        _showConfettiPopup();
       } else {
         _resultMessage = '¡Inténtalo otra vez! 🔺';
         _resultColor = Colors.red;
@@ -111,6 +109,36 @@ class _KidsShapesPageState extends State<KidsShapesPage>
 
   void _nextShape() {
     _generateNewShape();
+  }
+
+  void _showConfettiPopup() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: AnimatedBuilder(
+            animation: _confettiController,
+            builder: (context, child) {
+              return Center(
+                child: Text(
+                  '🎉',
+                  style: TextStyle(fontSize: 120 * _confettiController.value),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+
+    _confettiController.forward().then((_) {
+      Future.delayed(const Duration(milliseconds: 200), () {
+        Navigator.of(context).pop();
+        _confettiController.reset();
+      });
+    });
   }
 
   @override
@@ -441,22 +469,6 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                 ),
 
                 const Spacer(),
-
-                // Confetti animation
-                if (_confettiController.isAnimating)
-                  AnimatedBuilder(
-                    animation: _confettiController,
-                    builder: (context, child) {
-                      return Center(
-                        child: Text(
-                          '🎉',
-                          style: TextStyle(
-                            fontSize: 100 * _confettiController.value,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
               ],
             ),
           ),

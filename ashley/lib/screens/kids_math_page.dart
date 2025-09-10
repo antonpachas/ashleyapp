@@ -29,7 +29,7 @@ class _KidsMathPageState extends State<KidsMathPage>
   void initState() {
     super.initState();
     _confettiController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 200),
       vsync: this,
     );
     _bounceController = AnimationController(
@@ -101,9 +101,7 @@ class _KidsMathPageState extends State<KidsMathPage>
         _bounceController.forward().then((_) {
           _bounceController.reverse();
         });
-        _confettiController.forward().then((_) {
-          _confettiController.reset();
-        });
+        _showConfettiPopup();
       } else {
         _resultMessage = 'Inténtalo otra vez 🙌';
         _resultColor = Colors.red;
@@ -113,6 +111,42 @@ class _KidsMathPageState extends State<KidsMathPage>
 
   void _nextProblem() {
     _generateNewProblem();
+  }
+
+  void _showConfettiPopup() {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: GestureDetector(
+            onTap: () {
+              Navigator.of(context).pop();
+              _confettiController.reset();
+            },
+            child: AnimatedBuilder(
+              animation: _confettiController,
+              builder: (context, child) {
+                return Center(
+                  child: Text(
+                    '🎉',
+                    style: TextStyle(fontSize: 120 * _confettiController.value),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+
+    _confettiController.forward().then((_) {
+      Future.delayed(const Duration(milliseconds: 200), () {
+        Navigator.of(context).pop();
+        _confettiController.reset();
+      });
+    });
   }
 
   @override
