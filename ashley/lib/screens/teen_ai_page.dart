@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class TeenAIPage extends StatelessWidget {
   const TeenAIPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class TeenAIPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Inteligencia Artificial',
+                        localizations.translate('ai_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,89 +62,89 @@ class TeenAIPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '🤖',
-                        title: '¿Qué es la Inteligencia Artificial?',
+                        title: localizations.translate('what_is_ai'),
                         content: [
-                          'La IA es la capacidad de las máquinas de imitar funciones humanas como aprender y razonar.',
-                          'Permite que las computadoras realicen tareas que normalmente requieren inteligencia humana.',
-                          'Está presente en asistentes virtuales, reconocimiento facial, recomendaciones de videos, etc.',
+                          localizations.translate('ai_content_1'),
+                          localizations.translate('ai_content_2'),
+                          localizations.translate('ai_content_3'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🧠',
-                        title: 'Tipos de IA',
+                        title: localizations.translate('types_of_ai'),
                         content: [
-                          'Machine Learning: Sistemas que aprenden de datos sin programación explícita.',
-                          'Deep Learning: Redes neuronales que imitan el cerebro humano.',
-                          'Procesamiento de Lenguaje Natural: Permite que las máquinas entiendan el lenguaje humano.',
-                          'Visión por Computadora: Capacidad de reconocer y analizar imágenes.',
-                          'Cada tipo tiene aplicaciones específicas en diferentes áreas.',
+                          localizations.translate('ai_types_1'),
+                          localizations.translate('ai_types_2'),
+                          localizations.translate('ai_types_3'),
+                          localizations.translate('ai_types_4'),
+                          localizations.translate('ai_types_5'),
                         ],
                         color: const Color(0xFFFF5722),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📱',
-                        title: 'IA en la Vida Cotidiana',
+                        title: localizations.translate('ai_daily_life'),
                         content: [
-                          'Asistentes virtuales: Siri, Alexa, Google Assistant.',
-                          'Recomendaciones: Netflix, Spotify, YouTube sugieren contenido.',
-                          'Traducción automática: Google Translate, DeepL.',
-                          'Reconocimiento facial: Desbloqueo de teléfonos, seguridad.',
-                          'Chatbots: Atención al cliente automatizada en sitios web.',
+                          localizations.translate('daily_ai_1'),
+                          localizations.translate('daily_ai_2'),
+                          localizations.translate('daily_ai_3'),
+                          localizations.translate('daily_ai_4'),
+                          localizations.translate('daily_ai_5'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🔬',
-                        title: 'Aplicaciones de la IA',
+                        title: localizations.translate('ai_applications'),
                         content: [
-                          'Medicina: Diagnóstico de enfermedades, análisis de imágenes médicas.',
-                          'Transporte: Vehículos autónomos, optimización de rutas.',
-                          'Educación: Plataformas de aprendizaje personalizado.',
-                          'Entretenimiento: Generación de música, arte y videojuegos.',
-                          'Negocios: Análisis de datos, predicción de tendencias.',
+                          localizations.translate('applications_ai_1'),
+                          localizations.translate('applications_ai_2'),
+                          localizations.translate('applications_ai_3'),
+                          localizations.translate('applications_ai_4'),
+                          localizations.translate('applications_ai_5'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '⚖️',
-                        title: 'Ética y Responsabilidad',
+                        title: localizations.translate('ai_ethics'),
                         content: [
-                          'La IA debe usarse de manera responsable y ética.',
-                          'Es importante considerar el sesgo en los datos de entrenamiento.',
-                          'La privacidad de datos es crucial al desarrollar sistemas de IA.',
-                          'Debemos pensar en el impacto social y laboral de la automatización.',
-                          'La transparencia en cómo funcionan los algoritmos es importante.',
+                          localizations.translate('ethics_ai_1'),
+                          localizations.translate('ethics_ai_2'),
+                          localizations.translate('ethics_ai_3'),
+                          localizations.translate('ethics_ai_4'),
+                          localizations.translate('ethics_ai_5'),
                         ],
                         color: const Color(0xFFFF5722),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🎓',
-                        title: 'Cómo Aprender sobre IA',
+                        title: localizations.translate('how_to_learn_ai'),
                         content: [
-                          '1. Comienza con conceptos básicos de programación (Python es ideal).',
-                          '2. Aprende sobre Machine Learning con cursos online gratuitos.',
-                          '3. Experimenta con herramientas como TensorFlow o PyTorch.',
-                          '4. Participa en proyectos de código abierto relacionados con IA.',
-                          '5. Mantente actualizado leyendo artículos y siguiendo a expertos en el campo.',
+                          localizations.translate('learn_ai_1'),
+                          localizations.translate('learn_ai_2'),
+                          localizations.translate('learn_ai_3'),
+                          localizations.translate('learn_ai_4'),
+                          localizations.translate('learn_ai_5'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🚀',
-                        title: 'El Futuro de la IA',
+                        title: localizations.translate('ai_future'),
                         content: [
-                          'La IA continuará transformando muchas industrias.',
-                          'Creará nuevas oportunidades laborales y cambiará otras.',
-                          'Será cada vez más accesible para desarrolladores y usuarios.',
-                          'Tendrá un papel importante en resolver problemas globales.',
-                          'Es un campo en constante evolución con mucho potencial.',
+                          localizations.translate('future_ai_1'),
+                          localizations.translate('future_ai_2'),
+                          localizations.translate('future_ai_3'),
+                          localizations.translate('future_ai_4'),
+                          localizations.translate('future_ai_5'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
@@ -197,33 +199,35 @@ class TeenAIPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

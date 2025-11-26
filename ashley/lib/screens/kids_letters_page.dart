@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsLettersPage extends StatefulWidget {
   const KidsLettersPage({super.key});
@@ -105,7 +106,7 @@ class _KidsLettersPageState extends State<KidsLettersPage>
     setState(() {
       _showResult = true;
       if (_isCorrect) {
-        _resultMessage = '¡Excelente! 🎉';
+        _resultMessage = AppLocalizations.of(context)!.translate('excellent_letters');
         _resultColor = Colors.green;
         _score += 10;
         _bounceController.forward().then((_) {
@@ -113,7 +114,7 @@ class _KidsLettersPageState extends State<KidsLettersPage>
         });
         _showConfettiPopup();
       } else {
-        _resultMessage = '¡Inténtalo otra vez! 🙌';
+        _resultMessage = AppLocalizations.of(context)!.translate('try_again_letters');
         _resultColor = Colors.red;
       }
     });
@@ -161,6 +162,7 @@ class _KidsLettersPageState extends State<KidsLettersPage>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -196,7 +198,7 @@ class _KidsLettersPageState extends State<KidsLettersPage>
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        'Aprende las Letras',
+                        localizations.translate('learn_letters'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -259,9 +261,9 @@ class _KidsLettersPageState extends State<KidsLettersPage>
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        '¿Qué palabra empieza con la letra...?',
-                        style: TextStyle(
+                      Text(
+                        localizations.translate('what_word_starts_with'),
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                           color: Colors.grey,
@@ -380,7 +382,7 @@ class _KidsLettersPageState extends State<KidsLettersPage>
                               const SizedBox(height: 10),
                               if (_isCorrect) ...[
                                 Text(
-                                  'La palabra correcta es:',
+                                  localizations.translate('correct_word_is'),
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.grey[600],
@@ -414,19 +416,19 @@ class _KidsLettersPageState extends State<KidsLettersPage>
                                   color: const Color(0xFF9C27B0),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Siguiente',
-                                      style: TextStyle(
+                                      localizations.next,
+                                      style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
                                       ),
                                     ),
-                                    SizedBox(width: 8),
-                                    Text('➡️', style: TextStyle(fontSize: 16)),
+                                    const SizedBox(width: 8),
+                                    const Text('➡️', style: TextStyle(fontSize: 16)),
                                   ],
                                 ),
                               ),
@@ -442,19 +444,19 @@ class _KidsLettersPageState extends State<KidsLettersPage>
                                   color: Colors.grey[600],
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Volver',
-                                      style: TextStyle(
+                                      localizations.back,
+                                      style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
                                       ),
                                     ),
-                                    SizedBox(width: 8),
-                                    Text('🔙', style: TextStyle(fontSize: 16)),
+                                    const SizedBox(width: 8),
+                                    const Text('🔙', style: TextStyle(fontSize: 16)),
                                   ],
                                 ),
                               ),

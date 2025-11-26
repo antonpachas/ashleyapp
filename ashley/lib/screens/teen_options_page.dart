@@ -3,12 +3,14 @@ import 'teen_programming_page.dart';
 import 'teen_cybersecurity_page.dart';
 import 'teen_webdesign_page.dart';
 import 'teen_ai_page.dart';
+import '../l10n/app_localizations.dart';
 
 class TeenOptionsPage extends StatelessWidget {
   const TeenOptionsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -44,7 +46,7 @@ class TeenOptionsPage extends StatelessWidget {
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        '¡Hola adolescente! 👋',
+                        localizations.helloTeen,
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -80,9 +82,9 @@ class TeenOptionsPage extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        '¿Qué quieres aprender hoy?',
-                        style: TextStyle(
+                      Text(
+                        localizations.whatToLearn,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -91,7 +93,7 @@ class TeenOptionsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Elige un tema tecnológico',
+                        localizations.chooseTechTopic,
                         style: TextStyle(
                           fontSize: 16,
                           color: Colors.white.withOpacity(0.9),
@@ -113,8 +115,8 @@ class TeenOptionsPage extends StatelessWidget {
                     children: [
                       _buildActivityCard(
                         context: context,
-                        title: 'Programación',
-                        subtitle: 'Aprende a programar',
+                        title: localizations.programming,
+                        subtitle: localizations.programmingSubtitle,
                         icon: '💻',
                         color: const Color(0xFF2196F3),
                         onTap: () {
@@ -128,8 +130,8 @@ class TeenOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Ciberseguridad',
-                        subtitle: 'Protege tu información',
+                        title: localizations.cybersecurity,
+                        subtitle: localizations.cybersecuritySubtitle,
                         icon: '🔒',
                         color: const Color(0xFF4CAF50),
                         onTap: () {
@@ -143,8 +145,8 @@ class TeenOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Diseño Web',
-                        subtitle: 'Crea sitios increíbles',
+                        title: localizations.webDesign,
+                        subtitle: localizations.webDesignSubtitle,
                         icon: '🎨',
                         color: const Color(0xFFE91E63),
                         onTap: () {
@@ -158,8 +160,8 @@ class TeenOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Inteligencia Artificial',
-                        subtitle: 'El futuro de la tecnología',
+                        title: localizations.ai,
+                        subtitle: localizations.aiSubtitle,
                         icon: '🤖',
                         color: const Color(0xFFFF9800),
                         onTap: () {
@@ -191,9 +193,9 @@ class TeenOptionsPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        '¡Tú puedes! ',
-                        style: TextStyle(
+                      Text(
+                        '${localizations.youCan} ',
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,

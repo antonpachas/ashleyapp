@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class AdultDigitalToolsPage extends StatelessWidget {
   const AdultDigitalToolsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class AdultDigitalToolsPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Herramientas Digitales',
+                        localizations.translate('digital_tools_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,76 +62,78 @@ class AdultDigitalToolsPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '💼',
-                        title: '¿Qué son las Herramientas Digitales?',
+                        title: localizations.translate(
+                          'what_are_digital_tools',
+                        ),
                         content: [
-                          'Son aplicaciones y software que te ayudan a ser más productivo y organizado.',
-                          'Incluyen herramientas para trabajo, comunicación, organización y gestión de proyectos.',
-                          'Pueden mejorar significativamente tu eficiencia en el trabajo y la vida personal.',
+                          localizations.translate('digital_tools_content_1'),
+                          localizations.translate('digital_tools_content_2'),
+                          localizations.translate('digital_tools_content_3'),
                         ],
                         color: const Color(0xFF2196F3),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📊',
-                        title: 'Herramientas de Productividad',
+                        title: localizations.translate('productivity_tools'),
                         content: [
-                          'Microsoft Office / Google Workspace: Documentos, hojas de cálculo y presentaciones.',
-                          'Trello / Asana: Gestión de proyectos y tareas en equipo.',
-                          'Evernote / Notion: Toma de notas y organización de información.',
-                          'Slack / Microsoft Teams: Comunicación empresarial y colaboración.',
-                          'Estas herramientas te permiten trabajar de manera más eficiente y organizada.',
+                          localizations.translate('productivity_content_1'),
+                          localizations.translate('productivity_content_2'),
+                          localizations.translate('productivity_content_3'),
+                          localizations.translate('productivity_content_4'),
+                          localizations.translate('productivity_content_5'),
                         ],
                         color: const Color(0xFF03A9F4),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📅',
-                        title: 'Gestión de Tiempo',
+                        title: localizations.translate('time_management'),
                         content: [
-                          'Google Calendar: Organiza tus citas y eventos.',
-                          'Todoist / Any.do: Listas de tareas y recordatorios.',
-                          'RescueTime: Analiza cómo usas tu tiempo en la computadora.',
-                          'Pomodoro Technique Apps: Técnica de trabajo por intervalos.',
-                          'Una buena gestión del tiempo aumenta tu productividad.',
+                          localizations.translate('time_content_1'),
+                          localizations.translate('time_content_2'),
+                          localizations.translate('time_content_3'),
+                          localizations.translate('time_content_4'),
+                          localizations.translate('time_content_5'),
                         ],
                         color: const Color(0xFF00BCD4),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💾',
-                        title: 'Almacenamiento en la Nube',
+                        title: localizations.translate('cloud_storage'),
                         content: [
-                          'Google Drive: 15GB gratis, integración con Google Workspace.',
-                          'Dropbox: Sincronización fácil entre dispositivos.',
-                          'OneDrive: Integrado con Microsoft Office.',
-                          'iCloud: Para usuarios de Apple.',
-                          'El almacenamiento en la nube te permite acceder a tus archivos desde cualquier lugar.',
+                          localizations.translate('storage_content_1'),
+                          localizations.translate('storage_content_2'),
+                          localizations.translate('storage_content_3'),
+                          localizations.translate('storage_content_4'),
+                          localizations.translate('storage_content_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🔐',
-                        title: 'Herramientas de Seguridad',
+                        title: localizations.translate('security_tools'),
                         content: [
-                          'Gestores de contraseñas: LastPass, 1Password, Bitwarden.',
-                          'Autenticación de dos factores (2FA): Google Authenticator, Authy.',
-                          'VPN: Para navegación segura en redes públicas.',
-                          'Antivirus: Protección contra malware y virus.',
-                          'La seguridad digital es esencial en el mundo actual.',
+                          localizations.translate('security_tools_content_1'),
+                          localizations.translate('security_tools_content_2'),
+                          localizations.translate('security_tools_content_3'),
+                          localizations.translate('security_tools_content_4'),
+                          localizations.translate('security_tools_content_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🎯',
-                        title: 'Cómo Elegir las Mejores Herramientas',
+                        title: localizations.translate('how_to_choose_tools'),
                         content: [
-                          'Identifica tus necesidades específicas antes de elegir.',
-                          'Prueba versiones gratuitas antes de pagar por servicios premium.',
-                          'Considera la facilidad de uso y la curva de aprendizaje.',
-                          'Verifica la compatibilidad con tus dispositivos y sistemas operativos.',
-                          'Lee reseñas y compara opciones antes de decidirte.',
+                          localizations.translate('choose_tools_1'),
+                          localizations.translate('choose_tools_2'),
+                          localizations.translate('choose_tools_3'),
+                          localizations.translate('choose_tools_4'),
+                          localizations.translate('choose_tools_5'),
                         ],
                         color: const Color(0xFF2196F3),
                       ),
@@ -184,33 +188,35 @@ class AdultDigitalToolsPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

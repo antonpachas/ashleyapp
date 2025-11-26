@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsColorsPage extends StatefulWidget {
   const KidsColorsPage({super.key});
@@ -93,7 +94,9 @@ class _KidsColorsPageState extends State<KidsColorsPage>
     setState(() {
       _showResult = true;
       if (_isCorrect) {
-        _resultMessage = '¡Perfecto! 🎨';
+        _resultMessage = AppLocalizations.of(
+          context,
+        )!.translate('perfect_colors');
         _resultColor = Colors.green;
         _score += 10;
         _bounceController.forward().then((_) {
@@ -101,7 +104,9 @@ class _KidsColorsPageState extends State<KidsColorsPage>
         });
         _showConfettiPopup();
       } else {
-        _resultMessage = '¡Inténtalo otra vez! 🌈';
+        _resultMessage = AppLocalizations.of(
+          context,
+        )!.translate('try_again_colors');
         _resultColor = Colors.red;
       }
     });
@@ -149,6 +154,7 @@ class _KidsColorsPageState extends State<KidsColorsPage>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -184,7 +190,7 @@ class _KidsColorsPageState extends State<KidsColorsPage>
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        'Aprende los Colores',
+                        localizations.translate('learn_colors'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -247,8 +253,8 @@ class _KidsColorsPageState extends State<KidsColorsPage>
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        '¿Cuál es el color...?',
+                      Text(
+                        localizations.translate('which_color_is'),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -388,7 +394,7 @@ class _KidsColorsPageState extends State<KidsColorsPage>
                               const SizedBox(height: 10),
                               if (_isCorrect) ...[
                                 Text(
-                                  'El color correcto es:',
+                                  localizations.translate('correct_color_is'),
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.grey[600],
@@ -440,11 +446,11 @@ class _KidsColorsPageState extends State<KidsColorsPage>
                                   color: const Color(0xFF3F51B5),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Siguiente',
+                                      localizations.next,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -468,11 +474,11 @@ class _KidsColorsPageState extends State<KidsColorsPage>
                                   color: Colors.grey[600],
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Volver',
+                                      localizations.back,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,

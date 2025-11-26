@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsMathPage extends StatefulWidget {
   const KidsMathPage({super.key});
@@ -95,7 +96,7 @@ class _KidsMathPageState extends State<KidsMathPage>
     setState(() {
       _showResult = true;
       if (_isCorrect) {
-        _resultMessage = '¡Muy bien! 🎉';
+        _resultMessage = AppLocalizations.of(context)!.translate('very_good');
         _resultColor = Colors.green;
         _score += 10;
         _bounceController.forward().then((_) {
@@ -103,7 +104,7 @@ class _KidsMathPageState extends State<KidsMathPage>
         });
         _showConfettiPopup();
       } else {
-        _resultMessage = 'Inténtalo otra vez 🙌';
+        _resultMessage = AppLocalizations.of(context)!.translate('try_again_math');
         _resultColor = Colors.red;
       }
     });
@@ -151,6 +152,7 @@ class _KidsMathPageState extends State<KidsMathPage>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -186,7 +188,7 @@ class _KidsMathPageState extends State<KidsMathPage>
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        'Matemáticas Divertidas',
+                        localizations.translate('math_fun_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -249,9 +251,9 @@ class _KidsMathPageState extends State<KidsMathPage>
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        'Resuelve esta operación:',
-                        style: TextStyle(
+                      Text(
+                        localizations.translate('solve_this_operation'),
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                           color: Colors.grey,
@@ -317,19 +319,19 @@ class _KidsMathPageState extends State<KidsMathPage>
                                 ),
                               ],
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Comprobar',
-                                  style: TextStyle(
+                                  localizations.check,
+                                  style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.white,
                                   ),
                                 ),
-                                SizedBox(width: 10),
-                                Text('✅', style: TextStyle(fontSize: 20)),
+                                const SizedBox(width: 10),
+                                const Text('✅', style: TextStyle(fontSize: 20)),
                               ],
                             ),
                           ),
@@ -369,19 +371,19 @@ class _KidsMathPageState extends State<KidsMathPage>
                                   color: const Color(0xFF2196F3),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Siguiente',
-                                      style: TextStyle(
+                                      localizations.next,
+                                      style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
                                       ),
                                     ),
-                                    SizedBox(width: 8),
-                                    Text('➡️', style: TextStyle(fontSize: 16)),
+                                    const SizedBox(width: 8),
+                                    const Text('➡️', style: TextStyle(fontSize: 16)),
                                   ],
                                 ),
                               ),
@@ -397,19 +399,19 @@ class _KidsMathPageState extends State<KidsMathPage>
                                   color: Colors.grey[600],
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Volver',
-                                      style: TextStyle(
+                                      localizations.back,
+                                      style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
                                       ),
                                     ),
-                                    SizedBox(width: 8),
-                                    Text('🔙', style: TextStyle(fontSize: 16)),
+                                    const SizedBox(width: 8),
+                                    const Text('🔙', style: TextStyle(fontSize: 16)),
                                   ],
                                 ),
                               ),

@@ -4,12 +4,14 @@ import 'kids_letters_page.dart';
 import 'kids_colors_page.dart';
 import 'kids_shapes_page.dart';
 import 'kids_safety_page.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsOptionsPage extends StatelessWidget {
   const KidsOptionsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -45,7 +47,7 @@ class KidsOptionsPage extends StatelessWidget {
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        '¡Hola pequeñ@! 👋',
+                        localizations.helloKid,
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -81,9 +83,9 @@ class KidsOptionsPage extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        '¿Qué quieres aprender hoy?',
-                        style: TextStyle(
+                      Text(
+                        localizations.whatToLearn,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -92,7 +94,7 @@ class KidsOptionsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Elige una actividad divertida',
+                        localizations.chooseActivity,
                         style: TextStyle(
                           fontSize: 16,
                           color: Colors.white.withOpacity(0.9),
@@ -114,8 +116,8 @@ class KidsOptionsPage extends StatelessWidget {
                     children: [
                       _buildActivityCard(
                         context: context,
-                        title: 'Matemáticas',
-                        subtitle: 'Suma, resta y más',
+                        title: localizations.math,
+                        subtitle: localizations.mathSubtitle,
                         icon: '🔢',
                         color: const Color(0xFFE91E63),
                         onTap: () {
@@ -129,8 +131,8 @@ class KidsOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Letras',
-                        subtitle: 'Aprende el ABC',
+                        title: localizations.letters,
+                        subtitle: localizations.lettersSubtitle,
                         icon: '📚',
                         color: const Color(0xFF9C27B0),
                         onTap: () {
@@ -144,8 +146,8 @@ class KidsOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Colores',
-                        subtitle: 'Rojo, azul, verde...',
+                        title: localizations.colors,
+                        subtitle: localizations.colorsSubtitle,
                         icon: '🎨',
                         color: const Color(0xFF3F51B5),
                         onTap: () {
@@ -159,8 +161,8 @@ class KidsOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Formas',
-                        subtitle: 'Círculos y cuadrados',
+                        title: localizations.shapes,
+                        subtitle: localizations.shapesSubtitle,
                         icon: '🔷',
                         color: const Color(0xFFFF9800),
                         onTap: () {
@@ -174,8 +176,8 @@ class KidsOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Cuidarse',
-                        subtitle: 'Aprende a protegerte',
+                        title: localizations.safety,
+                        subtitle: localizations.safetySubtitle,
                         icon: '🛡️',
                         color: const Color(0xFFE91E63),
                         onTap: () {
@@ -207,9 +209,9 @@ class KidsOptionsPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        '¡Tú puedes! ',
-                        style: TextStyle(
+                      Text(
+                        '${localizations.youCan} ',
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,

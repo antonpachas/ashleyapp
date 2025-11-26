@@ -3,12 +3,14 @@ import 'adult_digital_tools_page.dart';
 import 'adult_ecommerce_page.dart';
 import 'adult_social_media_page.dart';
 import 'adult_cloud_computing_page.dart';
+import '../l10n/app_localizations.dart';
 
 class AdultOptionsPage extends StatelessWidget {
   const AdultOptionsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -44,7 +46,7 @@ class AdultOptionsPage extends StatelessWidget {
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        '¡Hola adult@! 👋',
+                        localizations.helloAdult,
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -80,9 +82,9 @@ class AdultOptionsPage extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        'Aprende sobre Tecnología',
-                        style: TextStyle(
+                      Text(
+                        localizations.learnTechnology,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -91,7 +93,7 @@ class AdultOptionsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Elige un tema de interés',
+                        localizations.chooseTopic,
                         style: TextStyle(
                           fontSize: 16,
                           color: Colors.white.withOpacity(0.9),
@@ -113,23 +115,24 @@ class AdultOptionsPage extends StatelessWidget {
                     children: [
                       _buildActivityCard(
                         context: context,
-                        title: 'Herramientas Digitales',
-                        subtitle: 'Productividad y organización',
+                        title: localizations.digitalTools,
+                        subtitle: localizations.digitalToolsSubtitle,
                         icon: '💼',
                         color: const Color(0xFF2196F3),
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const AdultDigitalToolsPage(),
+                              builder: (context) =>
+                                  const AdultDigitalToolsPage(),
                             ),
                           );
                         },
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Comercio Electrónico',
-                        subtitle: 'Vender online',
+                        title: localizations.ecommerce,
+                        subtitle: localizations.ecommerceSubtitle,
                         icon: '🛒',
                         color: const Color(0xFF4CAF50),
                         onTap: () {
@@ -143,30 +146,32 @@ class AdultOptionsPage extends StatelessWidget {
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Redes Sociales',
-                        subtitle: 'Marketing digital',
+                        title: localizations.socialMedia,
+                        subtitle: localizations.socialMediaSubtitle,
                         icon: '📱',
                         color: const Color(0xFFE91E63),
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const AdultSocialMediaPage(),
+                              builder: (context) =>
+                                  const AdultSocialMediaPage(),
                             ),
                           );
                         },
                       ),
                       _buildActivityCard(
                         context: context,
-                        title: 'Computación en la Nube',
-                        subtitle: 'Almacenamiento y servicios',
+                        title: localizations.cloudComputing,
+                        subtitle: localizations.cloudComputingSubtitle,
                         icon: '☁️',
                         color: const Color(0xFFFF9800),
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const AdultCloudComputingPage(),
+                              builder: (context) =>
+                                  const AdultCloudComputingPage(),
                             ),
                           );
                         },
@@ -191,9 +196,9 @@ class AdultOptionsPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        '¡Sigue aprendiendo! ',
-                        style: TextStyle(
+                      Text(
+                        '${localizations.keepLearning} ',
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,

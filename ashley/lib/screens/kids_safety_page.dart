@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsSafetyPage extends StatelessWidget {
   const KidsSafetyPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -40,7 +42,7 @@ class KidsSafetyPage extends StatelessWidget {
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        'Aprende a Cuidarte',
+                        localizations.translate('learn_safety'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -86,8 +88,8 @@ class KidsSafetyPage extends StatelessWidget {
                               style: TextStyle(fontSize: 60),
                             ),
                             const SizedBox(height: 10),
-                            const Text(
-                              'Tu seguridad es importante',
+                            Text(
+                              localizations.translate('your_safety_important'),
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
@@ -97,7 +99,7 @@ class KidsSafetyPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              'Aprende cómo protegerte y pedir ayuda',
+                              localizations.translate('learn_protect_help'),
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.grey[600],
@@ -113,11 +115,11 @@ class KidsSafetyPage extends StatelessWidget {
                       // Sección: Bullying
                       _buildSafetyCard(
                         icon: '🚫',
-                        title: '¿Qué es el Bullying?',
+                        title: localizations.translate('what_is_bullying'),
                         content: [
-                          'El bullying es cuando alguien te molesta, te hace daño o te trata mal muchas veces.',
-                          'Puede ser con palabras feas, empujones o quitarte tus cosas.',
-                          'Si alguien te hace sentir mal, ¡no estás solo!',
+                          localizations.translate('bullying_content_1'),
+                          localizations.translate('bullying_content_2'),
+                          localizations.translate('bullying_content_3'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
@@ -127,12 +129,12 @@ class KidsSafetyPage extends StatelessWidget {
                       // Sección: Ciberbullying
                       _buildSafetyCard(
                         icon: '💻',
-                        title: 'Ciberbullying',
+                        title: localizations.translate('cyberbullying_title'),
                         content: [
-                          'Es cuando alguien te molesta por internet o en el celular.',
-                          'Pueden enviarte mensajes feos, fotos o videos que te hacen sentir mal.',
-                          'Nunca compartas tus contraseñas con nadie.',
-                          'Si alguien te molesta en internet, cuéntale a un adulto de confianza.',
+                          localizations.translate('cyberbullying_content_1'),
+                          localizations.translate('cyberbullying_content_2'),
+                          localizations.translate('cyberbullying_content_3'),
+                          localizations.translate('cyberbullying_content_4'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
@@ -142,12 +144,12 @@ class KidsSafetyPage extends StatelessWidget {
                       // Sección: Acoso
                       _buildSafetyCard(
                         icon: '⚠️',
-                        title: 'Acoso',
+                        title: localizations.translate('harassment_title'),
                         content: [
-                          'El acoso es cuando alguien te sigue, te molesta o no te deja en paz.',
-                          'Nunca vayas solo a lugares desconocidos.',
-                          'Si alguien te hace sentir incómodo, aléjate y busca ayuda.',
-                          'Recuerda: tu cuerpo es tuyo y nadie puede tocarte sin tu permiso.',
+                          localizations.translate('harassment_content_1'),
+                          localizations.translate('harassment_content_2'),
+                          localizations.translate('harassment_content_3'),
+                          localizations.translate('harassment_content_4'),
                         ],
                         color: const Color(0xFF673AB7),
                       ),
@@ -157,13 +159,13 @@ class KidsSafetyPage extends StatelessWidget {
                       // Sección: Qué hacer
                       _buildSafetyCard(
                         icon: '✅',
-                        title: '¿Qué hacer si te pasa algo?',
+                        title: localizations.translate('what_to_do_title'),
                         content: [
-                          '1. Di "NO" con fuerza y aléjate.',
-                          '2. Cuéntale a un adulto de confianza (mamá, papá, maestra).',
-                          '3. No te culpes, tú no tienes la culpa.',
-                          '4. Guarda evidencia si es por internet (capturas de pantalla).',
-                          '5. Recuerda: pedir ayuda es valiente, no es ser débil.',
+                          localizations.translate('what_to_do_1'),
+                          localizations.translate('what_to_do_2'),
+                          localizations.translate('what_to_do_3'),
+                          localizations.translate('what_to_do_4'),
+                          localizations.translate('what_to_do_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
@@ -173,13 +175,13 @@ class KidsSafetyPage extends StatelessWidget {
                       // Sección: Adultos de confianza
                       _buildSafetyCard(
                         icon: '👨‍👩‍👧',
-                        title: 'Adultos de Confianza',
+                        title: localizations.translate('trusted_adults_title'),
                         content: [
-                          'Mamá y papá',
-                          'Abuelos o familiares cercanos',
-                          'Maestros o directores de la escuela',
-                          'Policías o bomberos',
-                          'Doctores o enfermeras',
+                          localizations.translate('trusted_adults_1'),
+                          localizations.translate('trusted_adults_2'),
+                          localizations.translate('trusted_adults_3'),
+                          localizations.translate('trusted_adults_4'),
+                          localizations.translate('trusted_adults_5'),
                         ],
                         color: const Color(0xFF2196F3),
                       ),
@@ -209,8 +211,8 @@ class KidsSafetyPage extends StatelessWidget {
                               style: TextStyle(fontSize: 50),
                             ),
                             const SizedBox(height: 10),
-                            const Text(
-                              'Recuerda',
+                            Text(
+                              localizations.translate('remember_title'),
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
@@ -219,7 +221,7 @@ class KidsSafetyPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              'Tú eres importante y valioso. Mereces ser tratado con respeto y cariño. Si algo te hace sentir mal, siempre hay alguien que te puede ayudar.',
+                              localizations.translate('remember_message'),
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.white.withOpacity(0.9),

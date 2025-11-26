@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class AdultEcommercePage extends StatelessWidget {
   const AdultEcommercePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class AdultEcommercePage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Comercio Electrónico',
+                        localizations.translate('ecommerce_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,89 +62,89 @@ class AdultEcommercePage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '🛒',
-                        title: '¿Qué es el Comercio Electrónico?',
+                        title: localizations.translate('what_is_ecommerce'),
                         content: [
-                          'El e-commerce es la compra y venta de productos o servicios a través de internet.',
-                          'Incluye desde tiendas online hasta marketplaces como Amazon, Mercado Libre, etc.',
-                          'Es una forma cada vez más popular de hacer negocios en la era digital.',
+                          localizations.translate('ecommerce_content_1'),
+                          localizations.translate('ecommerce_content_2'),
+                          localizations.translate('ecommerce_content_3'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🏪',
-                        title: 'Tipos de E-commerce',
+                        title: localizations.translate('ecommerce_types'),
                         content: [
-                          'B2C (Business to Consumer): Empresas vendiendo a consumidores finales.',
-                          'B2B (Business to Business): Empresas vendiendo a otras empresas.',
-                          'C2C (Consumer to Consumer): Personas vendiendo a otras personas.',
-                          'Marketplaces: Plataformas donde múltiples vendedores ofrecen productos.',
-                          'Cada tipo tiene sus características y estrategias específicas.',
+                          localizations.translate('ecommerce_types_1'),
+                          localizations.translate('ecommerce_types_2'),
+                          localizations.translate('ecommerce_types_3'),
+                          localizations.translate('ecommerce_types_4'),
+                          localizations.translate('ecommerce_types_5'),
                         ],
                         color: const Color(0xFF8BC34A),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🛍️',
-                        title: 'Plataformas Populares',
+                        title: localizations.translate('popular_platforms'),
                         content: [
-                          'Shopify: Fácil de usar, ideal para principiantes.',
-                          'WooCommerce: Plugin de WordPress, muy flexible.',
-                          'Mercado Libre: Marketplace líder en Latinoamérica.',
-                          'Amazon: La plataforma más grande del mundo.',
-                          'Etsy: Especializada en productos artesanales y únicos.',
+                          localizations.translate('platforms_content_1'),
+                          localizations.translate('platforms_content_2'),
+                          localizations.translate('platforms_content_3'),
+                          localizations.translate('platforms_content_4'),
+                          localizations.translate('platforms_content_5'),
                         ],
                         color: const Color(0xFFCDDC39),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💳',
-                        title: 'Métodos de Pago',
+                        title: localizations.translate('payment_methods'),
                         content: [
-                          'Tarjetas de crédito/débito: El método más común.',
-                          'PayPal: Seguro y ampliamente aceptado.',
-                          'Transferencias bancarias: Para compras grandes.',
-                          'Pagos digitales: Apple Pay, Google Pay, etc.',
-                          'Criptomonedas: Opción emergente para algunos negocios.',
+                          localizations.translate('payment_content_1'),
+                          localizations.translate('payment_content_2'),
+                          localizations.translate('payment_content_3'),
+                          localizations.translate('payment_content_4'),
+                          localizations.translate('payment_content_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📦',
-                        title: 'Logística y Envíos',
+                        title: localizations.translate('logistics_shipping'),
                         content: [
-                          'Elige un método de envío confiable y con seguimiento.',
-                          'Calcula correctamente los costos de envío.',
-                          'Considera ofrecer envío gratis para aumentar ventas.',
-                          'Empaca tus productos de forma segura y profesional.',
-                          'Comunica claramente los tiempos de entrega a tus clientes.',
+                          localizations.translate('logistics_content_1'),
+                          localizations.translate('logistics_content_2'),
+                          localizations.translate('logistics_content_3'),
+                          localizations.translate('logistics_content_4'),
+                          localizations.translate('logistics_content_5'),
                         ],
                         color: const Color(0xFF8BC34A),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📈',
-                        title: 'Marketing para E-commerce',
+                        title: localizations.translate('ecommerce_marketing'),
                         content: [
-                          'SEO: Optimiza tu tienda para buscadores.',
-                          'Redes sociales: Usa Instagram, Facebook para promocionar.',
-                          'Email marketing: Mantén contacto con tus clientes.',
-                          'Publicidad online: Google Ads, Facebook Ads.',
-                          'Contenido de calidad: Blog, videos, guías de productos.',
+                          localizations.translate('ecommerce_marketing_1'),
+                          localizations.translate('ecommerce_marketing_2'),
+                          localizations.translate('ecommerce_marketing_3'),
+                          localizations.translate('ecommerce_marketing_4'),
+                          localizations.translate('ecommerce_marketing_5'),
                         ],
                         color: const Color(0xFFCDDC39),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '✅',
-                        title: 'Consejos para Empezar',
+                        title: localizations.translate('ecommerce_tips'),
                         content: [
-                          '1. Investiga tu mercado y competencia antes de empezar.',
-                          '2. Elige productos que conozcas y en los que creas.',
-                          '3. Comienza con una plataforma simple y escalable.',
-                          '4. Invierte en fotografía de calidad para tus productos.',
-                          '5. Ofrece excelente atención al cliente desde el inicio.',
+                          localizations.translate('ecommerce_tips_1'),
+                          localizations.translate('ecommerce_tips_2'),
+                          localizations.translate('ecommerce_tips_3'),
+                          localizations.translate('ecommerce_tips_4'),
+                          localizations.translate('ecommerce_tips_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
@@ -197,33 +199,35 @@ class AdultEcommercePage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

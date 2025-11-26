@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class TeenCybersecurityPage extends StatelessWidget {
   const TeenCybersecurityPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class TeenCybersecurityPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Ciberseguridad',
+                        localizations.translate('cybersecurity_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,76 +62,76 @@ class TeenCybersecurityPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '🔒',
-                        title: '¿Qué es la Ciberseguridad?',
+                        title: localizations.translate('what_is_cybersecurity'),
                         content: [
-                          'La ciberseguridad es la práctica de proteger sistemas, redes y programas de ataques digitales.',
-                          'Incluye proteger tu información personal, contraseñas, datos bancarios y dispositivos.',
-                          'Es esencial en un mundo cada vez más conectado digitalmente.',
+                          localizations.translate('cybersecurity_content_1'),
+                          localizations.translate('cybersecurity_content_2'),
+                          localizations.translate('cybersecurity_content_3'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '⚠️',
-                        title: 'Amenazas Comunes',
+                        title: localizations.translate('common_threats'),
                         content: [
-                          'Phishing: Emails falsos que intentan robar tu información.',
-                          'Malware: Software malicioso que daña tu dispositivo.',
-                          'Ataques de contraseña: Intentos de adivinar o robar tus claves.',
-                          'Redes WiFi públicas: Pueden ser inseguras y exponer tus datos.',
-                          'Siempre verifica la fuente antes de hacer clic en enlaces.',
+                          localizations.translate('threats_content_1'),
+                          localizations.translate('threats_content_2'),
+                          localizations.translate('threats_content_3'),
+                          localizations.translate('threats_content_4'),
+                          localizations.translate('threats_content_5'),
                         ],
                         color: const Color(0xFF8BC34A),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🛡️',
-                        title: 'Cómo Protegerte',
+                        title: localizations.translate('how_to_protect'),
                         content: [
-                          'Usa contraseñas fuertes: Mínimo 12 caracteres con letras, números y símbolos.',
-                          'Activa la autenticación de dos factores (2FA) cuando sea posible.',
-                          'No compartas información personal en redes sociales públicas.',
-                          'Mantén actualizado tu software y sistema operativo.',
-                          'Usa antivirus y firewall en tus dispositivos.',
+                          localizations.translate('protect_content_1'),
+                          localizations.translate('protect_content_2'),
+                          localizations.translate('protect_content_3'),
+                          localizations.translate('protect_content_4'),
+                          localizations.translate('protect_content_5'),
                         ],
                         color: const Color(0xFFCDDC39),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🔐',
-                        title: 'Buenas Prácticas',
+                        title: localizations.translate('best_practices_cyber'),
                         content: [
-                          'Nunca uses la misma contraseña para múltiples cuentas.',
-                          'Revisa regularmente la configuración de privacidad de tus cuentas.',
-                          'No descargues archivos de fuentes desconocidas.',
-                          'Cierra sesión cuando uses computadoras compartidas.',
-                          'Piensa antes de publicar: lo que subes a internet puede quedarse para siempre.',
+                          localizations.translate('practices_cyber_1'),
+                          localizations.translate('practices_cyber_2'),
+                          localizations.translate('practices_cyber_3'),
+                          localizations.translate('practices_cyber_4'),
+                          localizations.translate('practices_cyber_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📱',
-                        title: 'Seguridad en Dispositivos Móviles',
+                        title: localizations.translate('mobile_security'),
                         content: [
-                          'Activa el bloqueo de pantalla con PIN, patrón o huella.',
-                          'Solo descarga apps de tiendas oficiales (Google Play, App Store).',
-                          'Revisa los permisos que solicitan las aplicaciones.',
-                          'No conectes tu teléfono a cargadores públicos desconocidos.',
-                          'Haz copias de seguridad regulares de tus datos importantes.',
+                          localizations.translate('mobile_security_1'),
+                          localizations.translate('mobile_security_2'),
+                          localizations.translate('mobile_security_3'),
+                          localizations.translate('mobile_security_4'),
+                          localizations.translate('mobile_security_5'),
                         ],
                         color: const Color(0xFF8BC34A),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🌐',
-                        title: 'Navegación Segura',
+                        title: localizations.translate('safe_browsing'),
                         content: [
-                          'Busca el candado 🔒 en la barra de direcciones (HTTPS).',
-                          'No ingreses información personal en sitios sin HTTPS.',
-                          'Usa modo incógnito cuando uses computadoras públicas.',
-                          'Elimina cookies y datos de navegación regularmente.',
-                          'Ten cuidado con las ofertas "demasiado buenas para ser verdad".',
+                          localizations.translate('browsing_content_1'),
+                          localizations.translate('browsing_content_2'),
+                          localizations.translate('browsing_content_3'),
+                          localizations.translate('browsing_content_4'),
+                          localizations.translate('browsing_content_5'),
                         ],
                         color: const Color(0xFFCDDC39),
                       ),
@@ -184,33 +186,35 @@ class TeenCybersecurityPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

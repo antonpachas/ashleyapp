@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class KidsShapesPage extends StatefulWidget {
   const KidsShapesPage({super.key});
@@ -93,7 +94,9 @@ class _KidsShapesPageState extends State<KidsShapesPage>
     setState(() {
       _showResult = true;
       if (_isCorrect) {
-        _resultMessage = '¡Excelente! 🔷';
+        _resultMessage = AppLocalizations.of(
+          context,
+        )!.translate('excellent_shapes');
         _resultColor = Colors.green;
         _score += 10;
         _bounceController.forward().then((_) {
@@ -101,7 +104,9 @@ class _KidsShapesPageState extends State<KidsShapesPage>
         });
         _showConfettiPopup();
       } else {
-        _resultMessage = '¡Inténtalo otra vez! 🔺';
+        _resultMessage = AppLocalizations.of(
+          context,
+        )!.translate('try_again_shapes');
         _resultColor = Colors.red;
       }
     });
@@ -149,6 +154,7 @@ class _KidsShapesPageState extends State<KidsShapesPage>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -184,7 +190,7 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                     const SizedBox(width: 20),
                     Expanded(
                       child: Text(
-                        'Aprende las Formas',
+                        localizations.translate('learn_shapes'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -247,8 +253,8 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        '¿Qué forma es esta?',
+                      Text(
+                        localizations.translate('what_shape_is_this'),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -378,7 +384,7 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                               const SizedBox(height: 10),
                               if (_isCorrect) ...[
                                 Text(
-                                  'La forma correcta es:',
+                                  localizations.translate('correct_shape_is'),
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.grey[600],
@@ -422,11 +428,11 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                                   color: const Color(0xFFFF9800),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Siguiente',
+                                      localizations.next,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -450,11 +456,11 @@ class _KidsShapesPageState extends State<KidsShapesPage>
                                   color: Colors.grey[600],
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Volver',
+                                      localizations.back,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,

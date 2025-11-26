@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class TeenProgrammingPage extends StatelessWidget {
   const TeenProgrammingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class TeenProgrammingPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Programación Básica',
+                        localizations.translate('programming_basic'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,63 +62,65 @@ class TeenProgrammingPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '💻',
-                        title: '¿Qué es la Programación?',
+                        title: localizations.translate('what_is_programming'),
                         content: [
-                          'La programación es el proceso de crear instrucciones que le dicen a una computadora qué hacer.',
-                          'Los programadores escriben código usando lenguajes especiales como Python, JavaScript, Java, etc.',
-                          'Es como darle recetas a una computadora para que pueda resolver problemas y crear aplicaciones.',
+                          localizations.translate('programming_content_1'),
+                          localizations.translate('programming_content_2'),
+                          localizations.translate('programming_content_3'),
                         ],
                         color: const Color(0xFF2196F3),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🔤',
-                        title: 'Lenguajes de Programación',
+                        title: localizations.translate('programming_languages'),
                         content: [
-                          'Python: Ideal para principiantes, fácil de leer y aprender.',
-                          'JavaScript: Usado para crear sitios web interactivos.',
-                          'Java: Muy popular para aplicaciones móviles Android.',
-                          'C++: Potente para videojuegos y software de alto rendimiento.',
-                          'Cada lenguaje tiene su propósito y fortalezas específicas.',
+                          localizations.translate('languages_content_1'),
+                          localizations.translate('languages_content_2'),
+                          localizations.translate('languages_content_3'),
+                          localizations.translate('languages_content_4'),
+                          localizations.translate('languages_content_5'),
                         ],
                         color: const Color(0xFF03A9F4),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🧩',
-                        title: 'Conceptos Básicos',
+                        title: localizations.translate('basic_concepts'),
                         content: [
-                          'Variables: Almacenan información (números, texto, etc.).',
-                          'Funciones: Bloques de código que realizan tareas específicas.',
-                          'Condicionales: Permiten tomar decisiones (si... entonces...).',
-                          'Bucles: Repiten acciones múltiples veces.',
-                          'Estos son los fundamentos de cualquier programa.',
+                          localizations.translate('concepts_content_1'),
+                          localizations.translate('concepts_content_2'),
+                          localizations.translate('concepts_content_3'),
+                          localizations.translate('concepts_content_4'),
+                          localizations.translate('concepts_content_5'),
                         ],
                         color: const Color(0xFF00BCD4),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🚀',
-                        title: '¿Por qué Aprender a Programar?',
+                        title: localizations.translate('why_learn_programming'),
                         content: [
-                          'Desarrolla tu pensamiento lógico y resolución de problemas.',
-                          'Abre muchas oportunidades laborales en el futuro.',
-                          'Te permite crear tus propias aplicaciones y proyectos.',
-                          'Es una habilidad muy valorada en el mundo actual.',
-                          'Puedes automatizar tareas y hacer tu vida más eficiente.',
+                          localizations.translate('why_programming_1'),
+                          localizations.translate('why_programming_2'),
+                          localizations.translate('why_programming_3'),
+                          localizations.translate('why_programming_4'),
+                          localizations.translate('why_programming_5'),
                         ],
                         color: const Color(0xFF4CAF50),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📚',
-                        title: 'Cómo Empezar',
+                        title: localizations.translate(
+                          'how_to_start_programming',
+                        ),
                         content: [
-                          '1. Elige un lenguaje (Python es excelente para principiantes).',
-                          '2. Encuentra tutoriales online gratuitos.',
-                          '3. Practica todos los días, aunque sea 30 minutos.',
-                          '4. Construye proyectos pequeños para aplicar lo aprendido.',
-                          '5. Únete a comunidades de programadores para aprender más.',
+                          localizations.translate('start_programming_1'),
+                          localizations.translate('start_programming_2'),
+                          localizations.translate('start_programming_3'),
+                          localizations.translate('start_programming_4'),
+                          localizations.translate('start_programming_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),

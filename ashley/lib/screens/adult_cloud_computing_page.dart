@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class AdultCloudComputingPage extends StatelessWidget {
   const AdultCloudComputingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class AdultCloudComputingPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Computación en la Nube',
+                        localizations.translate('cloud_computing_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,87 +62,87 @@ class AdultCloudComputingPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '☁️',
-                        title: '¿Qué es la Computación en la Nube?',
+                        title: localizations.translate('what_is_cloud'),
                         content: [
-                          'Es el acceso a servicios informáticos (almacenamiento, procesamiento, software) a través de internet.',
-                          'En lugar de tener servidores físicos, usas servicios remotos gestionados por proveedores.',
-                          'Permite acceder a tus datos y aplicaciones desde cualquier dispositivo con internet.',
+                          localizations.translate('cloud_content_1'),
+                          localizations.translate('cloud_content_2'),
+                          localizations.translate('cloud_content_3'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💾',
-                        title: 'Servicios de Almacenamiento',
+                        title: localizations.translate('storage_services'),
                         content: [
-                          'Google Drive: 15GB gratis, integración con Google Workspace.',
-                          'Dropbox: Sincronización fácil, ideal para compartir archivos.',
-                          'OneDrive: Integrado con Microsoft Office, 5GB gratis.',
-                          'iCloud: Para usuarios de Apple, sincronización automática.',
-                          'Amazon S3: Para empresas que necesitan almacenamiento masivo.',
+                          localizations.translate('storage_services_1'),
+                          localizations.translate('storage_services_2'),
+                          localizations.translate('storage_services_3'),
+                          localizations.translate('storage_services_4'),
+                          localizations.translate('storage_services_5'),
                         ],
                         color: const Color(0xFFFF5722),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🖥️',
-                        title: 'Tipos de Servicios en la Nube',
+                        title: localizations.translate('cloud_service_types'),
                         content: [
-                          'SaaS (Software as a Service): Aplicaciones completas como Gmail, Office 365.',
-                          'PaaS (Platform as a Service): Plataformas para desarrollar aplicaciones.',
-                          'IaaS (Infrastructure as a Service): Infraestructura completa (servidores, almacenamiento).',
-                          'Cada tipo se adapta a diferentes necesidades empresariales.',
+                          localizations.translate('service_types_1'),
+                          localizations.translate('service_types_2'),
+                          localizations.translate('service_types_3'),
+                          localizations.translate('service_types_4'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🔒',
-                        title: 'Seguridad en la Nube',
+                        title: localizations.translate('cloud_security'),
                         content: [
-                          'Los proveedores de nube invierten mucho en seguridad física y digital.',
-                          'Usa autenticación de dos factores para proteger tus cuentas.',
-                          'Encripta archivos sensibles antes de subirlos a la nube.',
-                          'Revisa regularmente los permisos de acceso a tus archivos compartidos.',
-                          'Lee las políticas de privacidad de los servicios que uses.',
+                          localizations.translate('cloud_security_1'),
+                          localizations.translate('cloud_security_2'),
+                          localizations.translate('cloud_security_3'),
+                          localizations.translate('cloud_security_4'),
+                          localizations.translate('cloud_security_5'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💰',
-                        title: 'Ventajas de la Nube',
+                        title: localizations.translate('cloud_advantages'),
                         content: [
-                          'Accesibilidad: Accede desde cualquier lugar con internet.',
-                          'Escalabilidad: Aumenta o reduce recursos según necesites.',
-                          'Ahorro de costos: No necesitas comprar y mantener servidores físicos.',
-                          'Backup automático: Tus datos están respaldados automáticamente.',
-                          'Colaboración: Múltiples personas pueden trabajar en los mismos archivos.',
+                          localizations.translate('advantages_cloud_1'),
+                          localizations.translate('advantages_cloud_2'),
+                          localizations.translate('advantages_cloud_3'),
+                          localizations.translate('advantages_cloud_4'),
+                          localizations.translate('advantages_cloud_5'),
                         ],
                         color: const Color(0xFFFF5722),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🏢',
-                        title: 'Principales Proveedores',
+                        title: localizations.translate('main_providers'),
                         content: [
-                          'Amazon Web Services (AWS): El más grande y completo.',
-                          'Microsoft Azure: Excelente integración con productos Microsoft.',
-                          'Google Cloud Platform: Fuerte en análisis de datos y machine learning.',
-                          'Cada uno tiene sus fortalezas según tus necesidades específicas.',
+                          localizations.translate('providers_content_1'),
+                          localizations.translate('providers_content_2'),
+                          localizations.translate('providers_content_3'),
+                          localizations.translate('providers_content_4'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📋',
-                        title: 'Cuándo Usar la Nube',
+                        title: localizations.translate('when_to_use_cloud'),
                         content: [
-                          'Para respaldos automáticos de tus archivos importantes.',
-                          'Cuando necesitas acceder a tus archivos desde múltiples dispositivos.',
-                          'Para colaborar en tiempo real con equipos de trabajo.',
-                          'Si quieres evitar el mantenimiento de servidores físicos.',
-                          'Para escalar rápidamente según crezcan tus necesidades.',
+                          localizations.translate('use_cloud_1'),
+                          localizations.translate('use_cloud_2'),
+                          localizations.translate('use_cloud_3'),
+                          localizations.translate('use_cloud_4'),
+                          localizations.translate('use_cloud_5'),
                         ],
                         color: const Color(0xFFFF9800),
                       ),
@@ -195,33 +197,35 @@ class AdultCloudComputingPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

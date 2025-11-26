@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class AdultSocialMediaPage extends StatelessWidget {
   const AdultSocialMediaPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class AdultSocialMediaPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Redes Sociales y Marketing',
+                        localizations.translate('social_media_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,89 +62,91 @@ class AdultSocialMediaPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '📱',
-                        title: '¿Qué es el Marketing Digital?',
+                        title: localizations.translate(
+                          'what_is_digital_marketing',
+                        ),
                         content: [
-                          'Es el uso de canales digitales para promocionar productos o servicios.',
-                          'Incluye redes sociales, email, SEO, publicidad online y más.',
-                          'Permite llegar a audiencias específicas de manera más efectiva que el marketing tradicional.',
+                          localizations.translate('digital_marketing_1'),
+                          localizations.translate('digital_marketing_2'),
+                          localizations.translate('digital_marketing_3'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📸',
-                        title: 'Plataformas Principales',
+                        title: localizations.translate('main_platforms'),
                         content: [
-                          'Facebook: Ideal para negocios locales y comunidades.',
-                          'Instagram: Perfecto para productos visuales y marcas de estilo de vida.',
-                          'LinkedIn: Enfocado en networking profesional y B2B.',
-                          'Twitter: Para noticias, tendencias y comunicación directa.',
-                          'TikTok: Creciente en popularidad, especialmente para audiencias jóvenes.',
+                          localizations.translate('platforms_social_1'),
+                          localizations.translate('platforms_social_2'),
+                          localizations.translate('platforms_social_3'),
+                          localizations.translate('platforms_social_4'),
+                          localizations.translate('platforms_social_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📊',
-                        title: 'Estrategias de Contenido',
+                        title: localizations.translate('content_strategies'),
                         content: [
-                          'Publica contenido de valor regularmente para mantener a tu audiencia interesada.',
-                          'Usa imágenes y videos de alta calidad.',
-                          'Cuenta historias que conecten emocionalmente con tu audiencia.',
-                          'Interactúa con comentarios y mensajes de forma rápida.',
-                          'Crea contenido educativo que posicione tu marca como experta.',
+                          localizations.translate('strategies_content_1'),
+                          localizations.translate('strategies_content_2'),
+                          localizations.translate('strategies_content_3'),
+                          localizations.translate('strategies_content_4'),
+                          localizations.translate('strategies_content_5'),
                         ],
                         color: const Color(0xFF673AB7),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🎯',
-                        title: 'Publicidad en Redes Sociales',
+                        title: localizations.translate('social_media_ads'),
                         content: [
-                          'Facebook Ads: Segmentación avanzada por demografía e intereses.',
-                          'Instagram Ads: Integrado con Facebook, ideal para productos visuales.',
-                          'LinkedIn Ads: Perfecto para servicios profesionales y B2B.',
-                          'Google Ads: Aparece en búsquedas y sitios web asociados.',
-                          'Define un presupuesto claro y prueba diferentes formatos de anuncios.',
+                          localizations.translate('ads_content_1'),
+                          localizations.translate('ads_content_2'),
+                          localizations.translate('ads_content_3'),
+                          localizations.translate('ads_content_4'),
+                          localizations.translate('ads_content_5'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📈',
-                        title: 'Métricas y Análisis',
+                        title: localizations.translate('metrics_analytics'),
                         content: [
-                          'Alcance: Cuántas personas vieron tu contenido.',
-                          'Engagement: Likes, comentarios, compartidos.',
-                          'Conversiones: Acciones que los usuarios realizan (compras, registros).',
-                          'ROI (Retorno de Inversión): Qué tan rentable es tu marketing.',
-                          'Usa herramientas como Google Analytics y las métricas nativas de cada plataforma.',
+                          localizations.translate('metrics_content_1'),
+                          localizations.translate('metrics_content_2'),
+                          localizations.translate('metrics_content_3'),
+                          localizations.translate('metrics_content_4'),
+                          localizations.translate('metrics_content_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💡',
-                        title: 'Mejores Prácticas',
+                        title: localizations.translate('best_practices_social'),
                         content: [
-                          'Sé auténtico y muestra la personalidad de tu marca.',
-                          'Mantén una voz y estilo consistentes en todas las plataformas.',
-                          'Publica en los horarios cuando tu audiencia está más activa.',
-                          'Usa hashtags relevantes pero no abuses de ellos.',
-                          'Colabora con influencers o creadores de contenido cuando sea apropiado.',
+                          localizations.translate('practices_social_1'),
+                          localizations.translate('practices_social_2'),
+                          localizations.translate('practices_social_3'),
+                          localizations.translate('practices_social_4'),
+                          localizations.translate('practices_social_5'),
                         ],
                         color: const Color(0xFF673AB7),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🛡️',
-                        title: 'Gestión de Reputación Online',
+                        title: localizations.translate('reputation_management'),
                         content: [
-                          'Monitorea menciones de tu marca en redes sociales.',
-                          'Responde a comentarios negativos de forma profesional y constructiva.',
-                          'Construye una comunidad positiva alrededor de tu marca.',
-                          'Mantén la transparencia y honestidad en todas tus comunicaciones.',
-                          'La reputación online puede hacer o deshacer un negocio.',
+                          localizations.translate('reputation_content_1'),
+                          localizations.translate('reputation_content_2'),
+                          localizations.translate('reputation_content_3'),
+                          localizations.translate('reputation_content_4'),
+                          localizations.translate('reputation_content_5'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
@@ -197,33 +201,35 @@ class AdultSocialMediaPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

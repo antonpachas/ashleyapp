@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 class TeenWebDesignPage extends StatelessWidget {
   const TeenWebDesignPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -38,9 +40,9 @@ class TeenWebDesignPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Diseño Web',
+                        localizations.translate('web_design_title'),
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -60,75 +62,75 @@ class TeenWebDesignPage extends StatelessWidget {
                     children: [
                       _buildSection(
                         icon: '🎨',
-                        title: '¿Qué es el Diseño Web?',
+                        title: localizations.translate('what_is_web_design'),
                         content: [
-                          'El diseño web es el proceso de crear la apariencia visual y la experiencia de usuario de un sitio web.',
-                          'Combina creatividad con funcionalidad para hacer sitios atractivos y fáciles de usar.',
-                          'Incluye colores, tipografías, imágenes, layout y navegación.',
+                          localizations.translate('web_design_content_1'),
+                          localizations.translate('web_design_content_2'),
+                          localizations.translate('web_design_content_3'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🖼️',
-                        title: 'Elementos del Diseño',
+                        title: localizations.translate('design_elements'),
                         content: [
-                          'Layout: La estructura y organización de los elementos en la página.',
-                          'Colores: Crean la identidad visual y transmiten emociones.',
-                          'Tipografía: La elección de fuentes afecta la legibilidad y el estilo.',
-                          'Imágenes: Ilustraciones, fotos y gráficos que complementan el contenido.',
-                          'Espaciado: El espacio entre elementos mejora la claridad visual.',
+                          localizations.translate('elements_content_1'),
+                          localizations.translate('elements_content_2'),
+                          localizations.translate('elements_content_3'),
+                          localizations.translate('elements_content_4'),
+                          localizations.translate('elements_content_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '💻',
-                        title: 'Lenguajes y Herramientas',
+                        title: localizations.translate('languages_tools'),
                         content: [
-                          'HTML: La estructura básica de una página web.',
-                          'CSS: Controla el estilo visual (colores, tamaños, posiciones).',
-                          'JavaScript: Añade interactividad y funcionalidades dinámicas.',
-                          'Figma/Adobe XD: Herramientas para diseñar prototipos visuales.',
-                          'WordPress: Plataforma popular para crear sitios sin programar mucho.',
+                          localizations.translate('tools_content_1'),
+                          localizations.translate('tools_content_2'),
+                          localizations.translate('tools_content_3'),
+                          localizations.translate('tools_content_4'),
+                          localizations.translate('tools_content_5'),
                         ],
                         color: const Color(0xFF673AB7),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '📱',
-                        title: 'Diseño Responsive',
+                        title: localizations.translate('responsive_design'),
                         content: [
-                          'Los sitios deben verse bien en computadoras, tablets y móviles.',
-                          'El diseño responsive se adapta automáticamente al tamaño de pantalla.',
-                          'Es esencial porque la mayoría de usuarios navegan desde sus teléfonos.',
-                          'Usa técnicas como flexbox y grid para crear layouts flexibles.',
+                          localizations.translate('responsive_content_1'),
+                          localizations.translate('responsive_content_2'),
+                          localizations.translate('responsive_content_3'),
+                          localizations.translate('responsive_content_4'),
                         ],
                         color: const Color(0xFFE91E63),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '✨',
-                        title: 'Principios de Buen Diseño',
+                        title: localizations.translate('design_principles'),
                         content: [
-                          'Simplicidad: Menos es más, evita sobrecargar la página.',
-                          'Consistencia: Usa los mismos estilos en toda la página.',
-                          'Jerarquía visual: Destaca lo más importante con tamaño y color.',
-                          'Navegación clara: Los usuarios deben saber dónde están y cómo moverse.',
-                          'Velocidad: Un sitio rápido mejora la experiencia del usuario.',
+                          localizations.translate('principles_content_1'),
+                          localizations.translate('principles_content_2'),
+                          localizations.translate('principles_content_3'),
+                          localizations.translate('principles_content_4'),
+                          localizations.translate('principles_content_5'),
                         ],
                         color: const Color(0xFF9C27B0),
                       ),
                       const SizedBox(height: 20),
                       _buildSection(
                         icon: '🚀',
-                        title: 'Cómo Empezar',
+                        title: localizations.translate('how_to_start_design'),
                         content: [
-                          '1. Aprende HTML y CSS básicos (hay muchos tutoriales gratuitos).',
-                          '2. Practica creando páginas simples desde cero.',
-                          '3. Estudia sitios web que te gusten y analiza su diseño.',
-                          '4. Usa herramientas como CodePen para experimentar.',
-                          '5. Construye un portafolio con tus proyectos para mostrar tu trabajo.',
+                          localizations.translate('start_design_1'),
+                          localizations.translate('start_design_2'),
+                          localizations.translate('start_design_3'),
+                          localizations.translate('start_design_4'),
+                          localizations.translate('start_design_5'),
                         ],
                         color: const Color(0xFF673AB7),
                       ),
@@ -183,33 +185,35 @@ class TeenWebDesignPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          ...content.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 6, right: 12),
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
+          ...content.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 6, right: 12),
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.6,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey[700],
-                          height: 1.6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
