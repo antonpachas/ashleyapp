@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/kids_options_page.dart';
+import 'screens/teen_options_page.dart';
 
 void main() {
   runApp(const TecnoFacilApp());
@@ -136,7 +137,12 @@ class WelcomeScreen extends StatelessWidget {
                         icon: Icons.school,
                         color: const Color(0xFF9C27B0),
                         onTap: () {
-                          _showComingSoon(context, 'Modo Adolescente');
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const TeenOptionsPage(),
+                            ),
+                          );
                         },
                       ),
 
