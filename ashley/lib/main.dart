@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screens/kids_options_page.dart';
 import 'screens/teen_options_page.dart';
+import 'screens/adult_options_page.dart';
 
 void main() {
   runApp(const TecnoFacilApp());
@@ -154,7 +155,12 @@ class WelcomeScreen extends StatelessWidget {
                         icon: Icons.person,
                         color: const Color(0xFF2196F3),
                         onTap: () {
-                          _showComingSoon(context, 'Modo Adult@');
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AdultOptionsPage(),
+                            ),
+                          );
                         },
                       ),
                     ],
@@ -265,41 +271,4 @@ class WelcomeScreen extends StatelessWidget {
     );
   }
 
-  void _showComingSoon(BuildContext context, String mode) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Row(
-            children: [
-              Icon(Icons.construction, color: Colors.orange[600], size: 28),
-              const SizedBox(width: 10),
-              const Text(
-                'Próximamente',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-          content: Text(
-            'El $mode estará disponible muy pronto. ¡Mantente atento!',
-            style: const TextStyle(fontSize: 16),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text(
-                'Entendido',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
 }
