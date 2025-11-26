@@ -3,6 +3,7 @@ import 'kids_math_page.dart';
 import 'kids_letters_page.dart';
 import 'kids_colors_page.dart';
 import 'kids_shapes_page.dart';
+import 'kids_safety_page.dart';
 
 class KidsOptionsPage extends StatelessWidget {
   const KidsOptionsPage({super.key});
@@ -167,6 +168,21 @@ class KidsOptionsPage extends StatelessWidget {
                             context,
                             MaterialPageRoute(
                               builder: (context) => const KidsShapesPage(),
+                            ),
+                          );
+                        },
+                      ),
+                      _buildActivityCard(
+                        context: context,
+                        title: 'Cuidarse',
+                        subtitle: 'Aprende a protegerte',
+                        icon: '🛡️',
+                        color: const Color(0xFFE91E63),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const KidsSafetyPage(),
                             ),
                           );
                         },
